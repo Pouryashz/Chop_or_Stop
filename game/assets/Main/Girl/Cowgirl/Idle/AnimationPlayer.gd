@@ -5,7 +5,7 @@ const MAIN_IDLE := "mixamo_com" # Principal
 const EXTRA_IDLES := ["Idle_2/mixamo_com", "Idle_3/mixamo_com"] # Supplémentaire
 const WALK := "Walk/mixamo_com" # Marche
 const RUN := "Run/mixamo_com" # Course
-const RUN_LIBRARY := preload("res://game/assets/Main_Girl/Cowgirl/Run/Run.fbx") # Fichier de la course
+const RUN_LIBRARY := preload("res://game/assets/Main/Girl/Cowgirl/Run/Run.fbx") # Fichier de la course
 const WAIT_TIME := 10.0 # Temps d'attente
 const BLEND := 0.3 # Période de transition
 

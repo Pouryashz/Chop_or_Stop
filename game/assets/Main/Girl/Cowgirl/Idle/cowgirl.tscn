@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dylj4fep2ilib"]
 
-[ext_resource type="PackedScene" uid="uid://bm8tct0a47ve1" path="res://game/assets/Main_Girl/Cowgirl/Idle/Idle_1.fbx" id="1_4p1ug"]
-[ext_resource type="Script" uid="uid://b1u70dyy4eprv" path="res://game/assets/Main_Girl/Cowgirl/Idle/AnimationPlayer.gd" id="2_daovk"]
-[ext_resource type="AnimationLibrary" uid="uid://bi2seyp7j0yy0" path="res://game/assets/Main_Girl/Cowgirl/Idle/Idle_2.fbx" id="3_8uv8y"]
-[ext_resource type="AnimationLibrary" uid="uid://jqntmju1os10" path="res://game/assets/Main_Girl/Cowgirl/Idle/Idle_3.fbx" id="4_a8jvf"]
-[ext_resource type="AnimationLibrary" uid="uid://brvqrori53rsj" path="res://game/assets/Main_Girl/Cowgirl/Walk/Walk.fbx" id="5_a8jvf"]
+[ext_resource type="PackedScene" uid="uid://bm8tct0a47ve1" path="res://game/assets/Main/Girl/Cowgirl/Idle/Idle_1.fbx" id="1_4p1ug"]
+[ext_resource type="Script" uid="uid://b1u70dyy4eprv" path="res://game/assets/Main/Girl/Cowgirl/Idle/AnimationPlayer.gd" id="2_daovk"]
+[ext_resource type="AnimationLibrary" uid="uid://bi2seyp7j0yy0" path="res://game/assets/Main/Girl/Cowgirl/Idle/Idle_2.fbx" id="3_8uv8y"]
+[ext_resource type="AnimationLibrary" uid="uid://jqntmju1os10" path="res://game/assets/Main/Girl/Cowgirl/Idle/Idle_3.fbx" id="4_a8jvf"]
+[ext_resource type="AnimationLibrary" uid="uid://dfxnduw1y2f5c" path="res://game/assets/Main/Girl/Cowgirl/Walk/Walk.fbx" id="5_a8jvf"]
 
 [node name="Idle_1" unique_id=1473401453 instance=ExtResource("1_4p1ug")]
 script = ExtResource("2_daovk")
