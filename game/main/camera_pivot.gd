@@ -1,24 +1,26 @@
 extends Node3D
 
-@export var ground: MeshInstance3D
-@export var follow_target: Node3D
-@export var following := true
+@export var ground: MeshInstance3D # Le terrain : la caméra n'en sort pas
+@export var follow_target: Node3D # Le train (F pour le suivre)
+@export var following := false # false = style LoL (souris au bord de l'écran)
 @export var follow_smoothing := 5.0
-@export var pan_speed := 6.0
-@export var edge_margin := 0.8
-@export var camera_distance := 50.0
-@export var zoom_min := 3.0
-@export var zoom_max := 40.0
-@export var zoom_step := 1.15
+@export var pan_speed := 6.0 # Vitesse du déplacement à la souris
+@export var edge_margin := 20.0 # Distance au bord de l'écran (pixels)
+@export var zoom_in_limit := 0.5 # Zoom avant max (0.5 = deux fois plus près)
+@export var zoom_out_limit := 1.5 # Zoom arrière max
+@export var zoom_step := 1.1
 
 var bounds: AABB
+var base_distance := 0.0 # Distance réglée dans l'éditeur
+var base_size := 0.0 # Taille réglée dans l'éditeur (vue orthogonale)
+var zoom := 1.0
 
 @onready var camera: Camera3D = $IsometricCamera
 
 
 func _ready() -> void:
-	camera.position = camera.transform.basis.z * camera_distance
-	camera.far = camera_distance * 4.0
+	base_distance = camera.position.length()
+	base_size = camera.size
 	if ground:
 		bounds = ground.global_transform * ground.get_aabb()
 
@@ -28,20 +30,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		following = not following
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			camera.size = clampf(camera.size / zoom_step, zoom_min, zoom_max)
+			zoom = clampf(zoom / zoom_step, zoom_in_limit, zoom_out_limit)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			camera.size = clampf(camera.size * zoom_step, zoom_min, zoom_max)
+			zoom = clampf(zoom * zoom_step, zoom_in_limit, zoom_out_limit)
 
 
 func _process(delta: float) -> void:
+	# Zoom en douceur
+	if camera.projection == Camera3D.PROJECTION_ORTHOGONAL:
+		camera.size = lerpf(camera.size, base_size * zoom, 10.0 * delta)
+	else:
+		var dist := lerpf(camera.position.length(), base_distance * zoom, 10.0 * delta)
+		camera.position = camera.position.normalized() * dist
+
 	if following and follow_target:
 		var t := 1.0 - exp(-follow_smoothing * delta)
 		global_position.x = lerpf(global_position.x, follow_target.global_position.x, t)
 		global_position.z = lerpf(global_position.z, follow_target.global_position.z, t)
 	else:
 		var dir := _edge_direction()
-		var move := Vector3(dir.x, 0.0, dir.y).normalized().rotated(Vector3.UP, rotation.y)
-		global_position += move * pan_speed * delta
+		if dir != Vector2.ZERO:
+			var move := Vector3(dir.x, 0.0, dir.y).normalized().rotated(Vector3.UP, rotation.y)
+			global_position += move * pan_speed * delta
 
 	if ground:
 		global_position.x = clampf(global_position.x, bounds.position.x, bounds.end.x)

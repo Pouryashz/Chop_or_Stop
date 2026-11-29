@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cet1eeyif7c8q"]
+
+[ext_resource type="Script" uid="uid://bph6wftcp8oyo" path="res://game/scripts/locomotive_animator.gd" id="1_anim"]
+[ext_resource type="PackedScene" uid="uid://dv6cnrdnldomf" path="res://game/assets/Locomotives/Locomotive_Animated.glb" id="2_glb"]
+
+[node name="LocomotiveAnimated" type="Node3D" unique_id=1367192638]
+script = ExtResource("1_anim")
+
+[node name="Model" parent="." unique_id=2069398249 instance=ExtResource("2_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
