@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dylj4fep2ilib" path="res://game/assets/Main/Girl/Cowgirl/Idle/cowgirl.tscn" id="2_yymkh"]
 [ext_resource type="PackedScene" uid="uid://ds8x75whbo0s4" path="res://game/assets/Stations/Station_Cordwood.glb" id="3_2st6t"]
 [ext_resource type="PackedScene" uid="uid://c2ka88au7ety3" path="res://game/assets/Stations/Platform_Bench.glb" id="4_kk62w"]
+[ext_resource type="PackedScene" uid="uid://dcvygmo7yu01y" path="res://game/assets/Stations/Rail_Crossing.glb" id="5_7q7ho"]
 [ext_resource type="Script" uid="uid://c6hqtmcteldcl" path="res://game/main/train.gd" id="6_sifka"]
 [ext_resource type="Script" uid="uid://b4f7x71xjg8ls" path="res://game/main/camera_pivot.gd" id="6_yymkh"]
 [ext_resource type="MeshLibrary" uid="uid://rfvy4g3yc3b1" path="res://game/assets/RrailTrack.tres" id="7_2st6t"]
@@ -12,7 +13,7 @@
 [ext_resource type="Script" uid="uid://b5l6k81u4eprl" path="res://game/scripts/rail_network.gd" id="9_kk62w"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7d806"]
-size = Vector2(50, 50)
+size = Vector2(1000, 1000)
 
 [sub_resource type="Curve3D" id="Curve3D_yymkh"]
 _data = {
@@ -63,7 +64,13 @@ transform = Transform3D(1.3995203, 0, 0.03664773, 0, 1.4, 0, -0.03664773, 0, 1.3
 transform = Transform3D(0.39986357, 0, -0.010447036, 0, 0.4, 0, 0.010447036, 0, 0.39986357, 0.019178431, 0, -0.025875632)
 
 [node name="Platform" parent="Visuals/Station" unique_id=501356005 instance=ExtResource("4_kk62w")]
-transform = Transform3D(0.39272264, 0, -0.0102838045, 0, 0.39285716, 0, 0.0102838045, 0, 0.39272264, -0.3877289, 0, 0.57240677)
+transform = Transform3D(0.44984582, 0, -0.010287543, 0, 0.393, 0, 0.011779628, 0, 0.39286536, -0.4457906, 0, 0.57088643)
+
+[node name="Rail_Crossing" parent="Visuals/Station" unique_id=353457875 instance=ExtResource("5_7q7ho")]
+transform = Transform3D(0.3570205, 0, -0.009348911, 0, 0.35714287, 0, 0.009348911, 0, 0.3570205, 1.2852824, 0.012686593, 0.4372867)
+
+[node name="Rail_Crossing2" parent="Visuals/Station" unique_id=569650705 instance=ExtResource("5_7q7ho")]
+transform = Transform3D(0.34986356, 0, -0.009782055, 0, 0.35, 0, 0.009782055, 0, 0.34986356, 1.2787231, 0.01721752, 0.7923768)
 
 [node name="Tracks" type="Node3D" parent="Visuals" unique_id=237956478]
 
