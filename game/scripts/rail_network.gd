@@ -4,13 +4,15 @@ class_name RailNetwork
 # Relie les tronçons de voie (Path3D) entre eux et gère les aiguillages.
 # Les connexions sont trouvées toutes seules : il suffit que le bout d'un tronçon
 # soit posé sur un autre tronçon (son début, sa fin, ou n'importe où au milieu).
-#   Pavé num. +  = aiguillage devant le train sur « branche »
-#   Pavé num. -  = aiguillage devant le train sur « tout droit »
+#   Pavé num. +  = aiguillage sur « branche »
+#   Pavé num. -  = aiguillage sur « tout droit »
+# Un aiguillage sous le train est bloqué tant que le train n'est pas passé.
 
 @export var sections: Array[Path3D] = [] # Tous les tronçons (Route 1, Route 2, Route 3, Link…)
 @export var train: PathFollow3D # Le train (pour savoir quel aiguillage est devant lui)
 @export var snap_distance := 0.2 # Distance max pour considérer deux bouts comme reliés
 @export var switch_look_ahead := 30.0 # Distance max pour chercher le prochain aiguillage
+@export var occupied_radius := 0.25 # Un aiguillage est bloqué si le train est à moins de cette distance
 
 var _junctions := {} # tronçon -> liste de points de décision
 
@@ -163,11 +165,15 @@ func next_switch(section: Path3D, p: float, dir: int):
 	return null
 
 
-func set_switch(j: Dictionary, state: int) -> void:
+func set_switch(j: Dictionary, state: int) -> bool:
+	if is_occupied(j):
+		print("Aiguillage %s à %.2f occupé par le train : impossible de le changer" % [j.section.name, j.at])
+		return false
 	j.state = clampi(state, 0, j.options.size() - 1)
 	var o = j.options[j.state]
 	var where: String = j.section.name if o.to == null else o.to.name
 	print("Aiguillage %s à %.2f : %s -> %s" % [j.section.name, j.at, "branche" if j.state == 1 else "tout droit", where])
+	return true
 
 
 # ---------------------------------------------------------------------------
@@ -179,19 +185,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if event.keycode != KEY_KP_ADD and event.keycode != KEY_KP_SUBTRACT:
 		return
-	var section := train.get_parent() as Path3D
-	var dirs: Array[int] = []
-	if absf(train.speed) > 0.001:
-		dirs.append(int(signf(train.speed)) * train.facing) # en mouvement : l'aiguillage dans le sens de la marche
-	else:
-		dirs.append_array([train.facing, -train.facing]) # à l'arrêt : le plus proche, devant ou derrière
+	# En marche avant : aiguillage devant la locomotive.
+	# En marche arrière : aiguillage derrière le dernier wagon.
+	# À l'arrêt : le plus proche des deux.
 	var best = null
 	var best_d := INF
-	for d in dirs:
-		var j = next_switch(section, train.progress, d)
+	for o in train.switch_origins():
+		var j = next_switch(o[0], o[1], o[2])
 		if j == null:
 			continue
-		var dist := _distance_to(section, train.progress, d, j)
+		var dist := _distance_to(o[0], o[1], o[2], j)
 		if dist < best_d:
 			best_d = dist
 			best = j
@@ -199,6 +202,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		print("Aucun aiguillage devant ni derrière le train (vérifiez les lignes « RailNetwork : » au démarrage)")
 		return
 	set_switch(best, 1 if event.keycode == KEY_KP_ADD else 0)
+
+
+# Le train est-il posé sur cet aiguillage ?
+func is_occupied(j: Dictionary) -> bool:
+	if train == null or not train.has_method("is_on"):
+		return false
+	if train.is_on(j.section, j.at, occupied_radius):
+		return true
+	for o in j.options:
+		if o.to != null and train.is_on(o.to, o.to_at, occupied_radius):
+			return true
+	return false
 
 
 # Distance (en suivant la voie) jusqu'à un point de décision

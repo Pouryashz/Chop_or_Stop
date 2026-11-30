@@ -10,7 +10,9 @@
 [ext_resource type="MeshLibrary" uid="uid://rfvy4g3yc3b1" path="res://game/assets/RrailTrack.tres" id="7_2st6t"]
 [ext_resource type="PackedScene" uid="uid://cet1eeyif7c8q" path="res://game/locomotive_animated.tscn" id="7_sifka"]
 [ext_resource type="Script" uid="uid://bdonai6u6gw8i" path="res://game/main/train_logger.gd" id="8_xvake"]
+[ext_resource type="Script" uid="uid://00dcq3cgbayd" path="res://game/scripts/wagon.gd" id="9_els08"]
 [ext_resource type="Script" uid="uid://b5l6k81u4eprl" path="res://game/scripts/rail_network.gd" id="9_kk62w"]
+[ext_resource type="PackedScene" uid="uid://chudki6cgkxbw" path="res://game/assets/Cars/Passenger_Wagon.glb" id="10_6idrh"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7d806"]
 size = Vector2(1000, 1000)
@@ -95,6 +97,46 @@ script = ExtResource("6_sifka")
 network = NodePath("../../../RailNetwork")
 
 [node name="LocomotiveAnimated" parent="Visuals/Tracks/Route 1/Train" unique_id=665260433 instance=ExtResource("7_sifka")]
+
+[node name="Wagon 1" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=2101599563 node_paths=PackedStringArray("train", "ahead")]
+script = ExtResource("9_els08")
+train = NodePath("../Train")
+ahead = NodePath("../Train")
+gap = -0.67
+
+[node name="Passenger_Wagon" parent="Visuals/Tracks/Route 1/Wagon 1" unique_id=1449673163 instance=ExtResource("10_6idrh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.940697e-08, 0.48645028, 1.3707429)
+
+[node name="Wagon 2" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=1258743204 node_paths=PackedStringArray("train", "ahead")]
+transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("9_els08")
+train = NodePath("../Train")
+ahead = NodePath("../Wagon 1")
+gap = 0.03
+
+[node name="Passenger_Wagon" parent="Visuals/Tracks/Route 1/Wagon 2" unique_id=1205357182 instance=ExtResource("10_6idrh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.940697e-08, 0.48645028, 1.3707429)
+
+[node name="Wagon 3" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=916746985 node_paths=PackedStringArray("train", "ahead")]
+transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+script = ExtResource("9_els08")
+train = NodePath("../Train")
+ahead = NodePath("../Wagon 2")
+
+[node name="Wagon 4" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=1498033870 node_paths=PackedStringArray("train", "ahead")]
+transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+script = ExtResource("9_els08")
+train = NodePath("../Train")
+ahead = NodePath("../Wagon 3")
+
+[node name="Wagon 5" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=1021106736 node_paths=PackedStringArray("train", "ahead")]
+transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+script = ExtResource("9_els08")
+train = NodePath("../Train")
+ahead = NodePath("../Wagon 4")
 
 [node name="Route 2" type="Path3D" parent="Visuals/Tracks" unique_id=221174868]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.029, -0.03, -0.04)
