@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://00dcq3cgbayd" path="res://game/scripts/wagon.gd" id="9_els08"]
 [ext_resource type="Script" uid="uid://b5l6k81u4eprl" path="res://game/scripts/rail_network.gd" id="9_kk62w"]
 [ext_resource type="PackedScene" uid="uid://chudki6cgkxbw" path="res://game/assets/Cars/Passenger_Wagon.glb" id="10_6idrh"]
+[ext_resource type="PackedScene" path="res://game/town/town.tscn" id="11_town"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7d806"]
 size = Vector2(1000, 1000)
@@ -33,7 +34,7 @@ point_count = 15
 
 [sub_resource type="Curve3D" id="Curve3D_kk62w"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -10.736711, -0.14331055, 1.6296844, 0, 0, 0, 0, 0, 0, -6.6386795, -0.13549805, 1.6329498, 0, 0, 0, 0, 0, 0, -6.534811, -0.13537598, 1.6338501, 0, 0, 0, 0, 0, 0, -6.4326935, -0.13500977, 1.6319733, 0, 0, 0, 0, 0, 0, -6.327938, -0.13500977, 1.6338043, 0, 0, 0, 0, 0, 0, -6.2247667, -0.13427734, 1.6265106, 0, 0, 0, 0, 0, 0, -6.124257, -0.13330078, 1.6164246, 0, 0, 0, 0, 0, 0, -6.016222, -0.13220215, 1.6033478, 0, 0, 0, 0, 0, 0, -5.9144917, -0.1303711, 1.5814667, 0, 0, 0, 0, 0, 0, -5.8138113, -0.12805176, 1.5561523, 0, 0, 0, 0, 0, 0, -5.7175207, -0.12597656, 1.5332489, 0, 0, 0, 0, 0, 0, -5.614675, -0.123535156, 1.5059357, 0, 0, 0, 0, 0, 0, -5.4741726, -0.11999512, 1.4650879, 0, 0, 0, 0, 0, 0, -5.280877, -0.11584473, 1.4162445, 0, 0, 0, 0, 0, 0, -5.13351, -0.11230469, 1.3756104, 0, 0, 0, 0, 0, 0, -4.9862075, -0.10913086, 1.3374176, 0, 0, 0, 0, 0, 0, -4.8438935, -0.1060791, 1.300354, 0, 0, 0, 0, 0, 0, -4.697733, -0.10241699, 1.2584534, 0, 0, 0, 0, 0, 0, -4.5518217, -0.099243164, 1.2197723, 0, 0, 0, 0, 0, 0, -4.437057, -0.09680176, 1.1931152, 0, 0, 0, 0, 0, 0, -4.344627, -0.09460449, 1.167099, 0, 0, 0, 0, 0, 0, -4.2389226, -0.09350586, 1.1550293, 0, 0, 0, 0, 0, 0, -4.0854278, -0.091796875, 1.1364594, 0, 0, 0, 0, 0, 0, -3.933333, -0.09094238, 1.1297607, 0, 0, 0, 0, 0, 0, -3.7833486, -0.09069824, 1.1312103, 0, 0, 0, 0, 0, 0, -3.6829243, -0.09057617, 1.1313782),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -10.736711, -0.030029, 1.6296844, 0, 0, 0, 0, 0, 0, -6.6386795, -0.030029, 1.6329498, 0, 0, 0, 0, 0, 0, -6.534811, -0.030029, 1.6338501, 0, 0, 0, 0, 0, 0, -6.4326935, -0.030029, 1.6319733, 0, 0, 0, 0, 0, 0, -6.327938, -0.030029, 1.6338043, 0, 0, 0, 0, 0, 0, -6.2247667, -0.030029, 1.6265106, 0, 0, 0, 0, 0, 0, -6.124257, -0.030029, 1.6164246, 0, 0, 0, 0, 0, 0, -6.016222, -0.030029, 1.6033478, 0, 0, 0, 0, 0, 0, -5.9144917, -0.030029, 1.5814667, 0, 0, 0, 0, 0, 0, -5.8138113, -0.030029, 1.5561523, 0, 0, 0, 0, 0, 0, -5.7175207, -0.030029, 1.5332489, 0, 0, 0, 0, 0, 0, -5.614675, -0.030029, 1.5059357, 0, 0, 0, 0, 0, 0, -5.4741726, -0.030029, 1.4650879, 0, 0, 0, 0, 0, 0, -5.280877, -0.030029, 1.4162445, 0, 0, 0, 0, 0, 0, -5.13351, -0.030029, 1.3756104, 0, 0, 0, 0, 0, 0, -4.9862075, -0.030029, 1.3374176, 0, 0, 0, 0, 0, 0, -4.8438935, -0.030029, 1.300354, 0, 0, 0, 0, 0, 0, -4.697733, -0.030029, 1.2584534, 0, 0, 0, 0, 0, 0, -4.5518217, -0.030029, 1.2197723, 0, 0, 0, 0, 0, 0, -4.437057, -0.030029, 1.1931152, 0, 0, 0, 0, 0, 0, -4.344627, -0.030029, 1.167099, 0, 0, 0, 0, 0, 0, -4.2389226, -0.030029, 1.1550293, 0, 0, 0, 0, 0, 0, -4.0854278, -0.030029, 1.1364594, 0, 0, 0, 0, 0, 0, -3.933333, -0.030029, 1.1297607, 0, 0, 0, 0, 0, 0, -3.7833486, -0.030029, 1.1312103, 0, 0, 0, 0, 0, 0, -3.6829243, -0.030029, 1.1313782),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 26
@@ -74,6 +75,8 @@ transform = Transform3D(0.3570205, 0, -0.009348911, 0, 0.35714287, 0, 0.00934891
 [node name="Rail_Crossing2" parent="Visuals/Station" unique_id=569650705 instance=ExtResource("5_7q7ho")]
 transform = Transform3D(0.34986356, 0, -0.009782055, 0, 0.35, 0, 0.009782055, 0, 0.34986356, 1.2787231, 0.01721752, 0.7923768)
 
+[node name="Town" parent="Visuals" unique_id=1899042601 instance=ExtResource("11_town")]
+
 [node name="Tracks" type="Node3D" parent="Visuals" unique_id=237956478]
 
 [node name="Route 1" type="Path3D" parent="Visuals/Tracks" unique_id=484231516]
@@ -89,8 +92,8 @@ data = {
 }
 
 [node name="Train" type="PathFollow3D" parent="Visuals/Tracks/Route 1" unique_id=67286314 node_paths=PackedStringArray("network")]
-transform = Transform3D(-8.539754e-05, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, -8.539754e-05, 16.792395, 7.855147e-05, 1.3762882)
-progress = 32.4
+transform = Transform3D(-0.0011700824, 0, -0.9999991, 0, 1, 0, 0.9999991, 0, -0.0011700824, -10.60776, 7.855147e-05, 1.3624772)
+progress = 5.0
 rotation_mode = 1
 loop = false
 script = ExtResource("6_sifka")
@@ -99,6 +102,7 @@ network = NodePath("../../../RailNetwork")
 [node name="LocomotiveAnimated" parent="Visuals/Tracks/Route 1/Train" unique_id=665260433 instance=ExtResource("7_sifka")]
 
 [node name="Wagon 1" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=2101599563 node_paths=PackedStringArray("train", "ahead")]
+transform = Transform3D(-0.0011700226, 2.980232e-08, -0.99999905, 0, 0.9999998, 0, 0.99999917, 5.960464e-08, -0.0011700824, -11.038314, 7.855147e-05, 1.3619734)
 script = ExtResource("9_els08")
 train = NodePath("../Train")
 ahead = NodePath("../Train")
@@ -108,7 +112,7 @@ gap = -0.67
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.940697e-08, 0.48645028, 1.3707429)
 
 [node name="Wagon 2" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=1258743204 node_paths=PackedStringArray("train", "ahead")]
-transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(-0.0011701419, 2.980232e-08, -0.99999905, 0, 0.9999998, 0, 0.99999917, 5.960464e-08, -0.0011702016, -12.834313, 7.855147e-05, 1.3598721)
 script = ExtResource("9_els08")
 train = NodePath("../Train")
 ahead = NodePath("../Wagon 1")
@@ -118,21 +122,21 @@ gap = 0.03
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.940697e-08, 0.48645028, 1.3707429)
 
 [node name="Wagon 3" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=916746985 node_paths=PackedStringArray("train", "ahead")]
-transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(-0.0011697842, 2.980232e-08, -0.99999905, 0, 0.9999998, 0, 0.99999917, 5.960464e-08, -0.001169844, -13.784951, 7.855147e-05, 1.3587598)
 visible = false
 script = ExtResource("9_els08")
 train = NodePath("../Train")
 ahead = NodePath("../Wagon 2")
 
 [node name="Wagon 4" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=1498033870 node_paths=PackedStringArray("train", "ahead")]
-transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(-0.0011699034, 2.980232e-08, -0.99999905, 0, 0.9999998, 0, 0.99999917, 5.960464e-08, -0.0011699632, -13.864951, 7.855147e-05, 1.3586662)
 visible = false
 script = ExtResource("9_els08")
 train = NodePath("../Train")
 ahead = NodePath("../Wagon 3")
 
 [node name="Wagon 5" type="Node3D" parent="Visuals/Tracks/Route 1" unique_id=1021106736 node_paths=PackedStringArray("train", "ahead")]
-transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(-0.0011700226, 2.980232e-08, -0.99999905, 0, 0.9999998, 0, 0.99999917, 5.960464e-08, -0.0011700824, -13.944951, 7.855147e-05, 1.3585726)
 visible = false
 script = ExtResource("9_els08")
 train = NodePath("../Train")
