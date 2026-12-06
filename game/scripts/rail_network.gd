@@ -93,8 +93,8 @@ func _print_summary() -> void:
 		for j in _junctions[sec]:
 			var names := []
 			for o in j.options:
-				names.append(sec.name + " (continuer)" if o.to == null else o.to.name)
-			print("RailNetwork : %s à %.2f (sens %+d) -> %s" % [sec.name, j.at, j.dir, ", ".join(names)])
+				names.append(sec.name + " (continue)" if o.to == null else o.to.name)
+			print("RailNetwork: %s at %.2f (direction %+d) -> %s" % [sec.name, j.at, j.dir, ", ".join(names)])
 
 
 # ---------------------------------------------------------------------------
@@ -167,12 +167,12 @@ func next_switch(section: Path3D, p: float, dir: int):
 
 func set_switch(j: Dictionary, state: int) -> bool:
 	if is_occupied(j):
-		print("Aiguillage %s à %.2f occupé par le train : impossible de le changer" % [j.section.name, j.at])
+		print("Switch %s at %.2f is occupied by the train: cannot change it" % [j.section.name, j.at])
 		return false
 	j.state = clampi(state, 0, j.options.size() - 1)
 	var o = j.options[j.state]
 	var where: String = j.section.name if o.to == null else o.to.name
-	print("Aiguillage %s à %.2f : %s -> %s" % [j.section.name, j.at, "branche" if j.state == 1 else "tout droit", where])
+	print("Switch %s at %.2f: %s -> %s" % [j.section.name, j.at, "branch" if j.state == 1 else "straight", where])
 	return true
 
 
@@ -199,7 +199,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			best_d = dist
 			best = j
 	if best == null:
-		print("Aucun aiguillage devant ni derrière le train (vérifiez les lignes « RailNetwork : » au démarrage)")
+		print("No switch ahead of or behind the train (check the \"RailNetwork:\" lines at startup)")
 		return
 	set_switch(best, 1 if event.keycode == KEY_KP_ADD else 0)
 

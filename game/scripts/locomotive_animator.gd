@@ -46,7 +46,7 @@ func _ready() -> void:
 	_make_particles()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if delta <= 0.0:
 		return
 	# Distance parcourue vers l'avant (l'avant du modèle est vers -X)

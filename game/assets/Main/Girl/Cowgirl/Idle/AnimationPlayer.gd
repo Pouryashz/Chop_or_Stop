@@ -26,6 +26,7 @@ var exhausted := false # Vrai quand l'endurance est tombée à zéro
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	stamina = max_run_time
 	_load_run_library()
 	anim.animation_finished.connect(_on_animation_finished)

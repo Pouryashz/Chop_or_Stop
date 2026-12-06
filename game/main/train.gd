@@ -17,6 +17,7 @@ extends PathFollow3D
 @export var look_ahead := 10.0 # Distance de voie regardée pour le freinage
 @export var step := 0.05 # Espacement des points du chemin (unités du monde)
 @export var smoothing := 0.4 # Lissage de la rotation de la loco (distance parcourue). 0 = aucun lissage
+@export var auto_start := true
 @export var rear_bogie := 0.7 # Bogie arrière de la locomotive (0..1 de sa longueur arrière) : la loco pivote comme un wagon
 
 var speed := 0.0 # + = vers l'avant du train, - = en arrière
@@ -37,6 +38,8 @@ func _ready() -> void:
 	loop = false
 	rotation_mode = PathFollow3D.ROTATION_Y
 	progress = start_progress
+	if auto_start:
+		auto_input = 1.0
 	_height = global_position.y
 	if get_child_count() > 0:
 		_model = get_child(0) as Node3D
@@ -46,7 +49,7 @@ func _ready() -> void:
 		_needed = _rear
 		_place_model()
 	if network == null:
-		push_error("Train : assignez le nœud RailNetwork dans « Network ».")
+		push_error("Train: assign the RailNetwork node to \"Network\".")
 	else:
 		_init_path.call_deferred() # après la construction du réseau
 
@@ -60,12 +63,12 @@ func _physics_process(delta: float) -> void:
 	if network == null or _path.is_empty():
 		return
 
-	var dir := auto_input
+	var keys := 0.0
 	if Input.is_physical_key_pressed(KEY_RIGHT):
-		dir += 1.0
+		keys += 1.0
 	if Input.is_physical_key_pressed(KEY_LEFT):
-		dir -= 1.0
-	dir = clampf(dir, -1.0, 1.0)
+		keys -= 1.0
+	var dir := clampf(keys if keys != 0.0 else auto_input, -1.0, 1.0)
 
 	# Vitesse voulue, limitée pour pouvoir encore s'arrêter avant un butoir
 	var target := dir * max_speed
