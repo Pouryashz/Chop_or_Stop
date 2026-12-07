@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _compute_distance() -> void:
 	if train == null:
-		push_error("Wagon : assignez le Train.")
+		push_error("Wagon: assign the Train.")
 		return
 	var loco: Node3D = train.get_model()
 	if loco:
@@ -50,7 +50,7 @@ func _compute_distance() -> void:
 	else:
 		distance = float(ahead.get("distance")) + float(ahead.get("length")) / 2.0 + gap + length / 2.0
 	_last = global_position
-	print("%s : longueur %.2f, distance derrière la locomotive %.2f" % [name, length, distance])
+	print("%s: length %.2f, distance behind the locomotive %.2f" % [name, length, distance])
 
 
 # Longueur (axe le plus long à l'horizontale) de tous les meshes sous ce nœud

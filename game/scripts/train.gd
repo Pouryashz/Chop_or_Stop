@@ -25,7 +25,7 @@ func _ready() -> void:
 		_model = get_child(0) as Node3D
 		_model_yaw = _model.rotation.y
 	if network == null:
-		push_error("Train : assignez le nœud RailNetwork dans « Network ».")
+		push_error("Train: assign the RailNetwork node to \"Network\".")
 
 
 func _physics_process(delta: float) -> void:

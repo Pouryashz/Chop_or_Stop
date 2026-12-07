@@ -19,10 +19,19 @@ var zoom := 1.0
 
 
 func _ready() -> void:
+	process_physics_priority = 20
 	base_distance = camera.position.length()
 	base_size = camera.size
 	if ground:
 		bounds = ground.global_transform * ground.get_aabb()
+	_snap_to_target.call_deferred()
+
+
+func _snap_to_target() -> void:
+	if following and follow_target:
+		global_position.x = follow_target.global_position.x
+		global_position.z = follow_target.global_position.z
+		reset_physics_interpolation()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -43,6 +52,8 @@ func _process(delta: float) -> void:
 		var dist := lerpf(camera.position.length(), base_distance * zoom, 10.0 * delta)
 		camera.position = camera.position.normalized() * dist
 
+
+func _physics_process(delta: float) -> void:
 	if following and follow_target:
 		var t := 1.0 - exp(-follow_smoothing * delta)
 		global_position.x = lerpf(global_position.x, follow_target.global_position.x, t)

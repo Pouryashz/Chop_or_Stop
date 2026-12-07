@@ -2,32 +2,27 @@
 extends Node3D
 class_name WesternBuilding
 
-# Bâtiment western à fausse façade, construit en code.
-# Tous les réglages sont dans l'inspecteur et le bâtiment se met à jour tout de suite dans l'éditeur.
-# L'avant du bâtiment regarde vers +Z. L'origine est au centre de l'emprise, au sol.
-# Les pièces générées ne sont pas enregistrées dans la scène (elles sont refaites au chargement).
-
 enum Front { NONE, SQUARE, STEPPED, PEAKED }
 enum Roof { GABLE, FLAT, SHED }
 
 @export var width := 1.2
 @export var depth := 1.0
-@export var wall_height := 0.5 # Hauteur des murs (tous les étages)
+@export var wall_height := 0.5
 @export_range(1, 3) var floors := 1
 @export var roof := Roof.GABLE
 @export var roof_height := 0.22
-@export var front := Front.SQUARE # Forme de la fausse façade
-@export var front_height := 0.75 # Haut de la fausse façade
+@export var front := Front.SQUARE
+@export var front_height := 0.75
 @export var sign_text := ""
 @export var porch := true
 @export var porch_depth := 0.28
-@export var balcony := false # Balcon au-dessus du porche (si 2 étages ou plus)
+@export var balcony := false
 @export var saloon_doors := false
-@export var steeple := false # Clocher au-dessus de la façade (église)
-@export var door_offset := 0.0 # Position de la porte (-1 = à gauche, 1 = à droite)
-@export var windows := 2 # Fenêtres par étage sur la façade
-@export var side_windows := 2 # Fenêtres par étage sur chaque côté
-@export_range(0.0, 1.0) var wall_tone := 0.55 # Gris des murs (0 = noir, 1 = blanc)
+@export var steeple := false
+@export var door_offset := 0.0
+@export var windows := 2
+@export var side_windows := 2
+@export_range(0.0, 1.0) var wall_tone := 0.55
 @export_range(0.0, 1.0) var roof_tone := 0.25
 @export_range(0.0, 1.0) var trim_tone := 0.85
 
@@ -55,10 +50,6 @@ func _make_signature() -> String:
 		wall_tone, roof_tone, trim_tone])
 
 
-# ---------------------------------------------------------------------------
-# Construction
-# ---------------------------------------------------------------------------
-
 func _rebuild() -> void:
 	_signature = _make_signature()
 	if _root:
@@ -74,15 +65,12 @@ func _rebuild() -> void:
 	var floor_h := wall_height / float(floors)
 	var fz := depth / 2.0
 
-	# Murs + planches d'angle
 	_box(Vector3(width, wall_height, depth), Vector3(0, wall_height / 2.0, 0), wall)
 	for sx in [-1.0, 1.0]:
 		for sz in [-1.0, 1.0]:
 			_box(Vector3(0.03, wall_height, 0.03), Vector3(sx * width / 2.0, wall_height / 2.0, sz * depth / 2.0), trim)
-	# Soubassement
 	_box(Vector3(width + 0.02, 0.04, depth + 0.02), Vector3(0, 0.02, 0), _mat(wall_tone * 0.6))
 
-	# Toit
 	match roof:
 		Roof.GABLE:
 			var prism := PrismMesh.new()
@@ -95,14 +83,13 @@ func _rebuild() -> void:
 			var len := sqrt(depth * depth + roof_height * roof_height) + 0.1
 			_box(Vector3(width + 0.08, 0.03, len), Vector3(0, wall_height + roof_height / 2.0, 0), roof_mat, Vector3(-slope, 0, 0))
 
-	# Fausse façade (cache le toit vu de face)
 	var top := wall_height
 	if front != Front.NONE:
 		top = maxf(front_height, wall_height)
 		var fh := top - wall_height
 		if fh > 0.0:
 			_box(Vector3(width + 0.04, fh, 0.03), Vector3(0, wall_height + fh / 2.0, fz + 0.015), wall)
-		_box(Vector3(width + 0.1, 0.035, 0.07), Vector3(0, top, fz + 0.02), trim) # corniche
+		_box(Vector3(width + 0.1, 0.035, 0.07), Vector3(0, top, fz + 0.02), trim)
 		if front == Front.STEPPED:
 			_box(Vector3(width * 0.5, 0.1, 0.03), Vector3(0, top + 0.05, fz + 0.015), wall)
 			_box(Vector3(width * 0.5 + 0.06, 0.03, 0.06), Vector3(0, top + 0.1, fz + 0.02), trim)
@@ -113,13 +100,12 @@ func _rebuild() -> void:
 			_mesh(peak, Vector3(0, top + 0.07, fz + 0.015), wall)
 			top += 0.14
 
-	# Clocher
 	if steeple:
 		var tw := minf(width * 0.35, 0.36)
 		var th := 0.45
 		var tz := fz - tw / 2.0
 		_box(Vector3(tw, th, tw), Vector3(0, top + th / 2.0 - 0.05, tz), wall)
-		_box(Vector3(tw * 0.45, th * 0.4, tw + 0.01), Vector3(0, top + th * 0.6, tz), dark) # abat-son
+		_box(Vector3(tw * 0.45, th * 0.4, tw + 0.01), Vector3(0, top + th * 0.6, tz), dark)
 		_box(Vector3(tw + 0.05, 0.03, tw + 0.05), Vector3(0, top + th - 0.05, tz), trim)
 		var spire := CylinderMesh.new()
 		spire.top_radius = 0.0
@@ -130,7 +116,6 @@ func _rebuild() -> void:
 		_box(Vector3(0.012, 0.12, 0.012), Vector3(0, top + th + 0.46, tz), dark)
 		_box(Vector3(0.07, 0.012, 0.012), Vector3(0, top + th + 0.48, tz), dark)
 
-	# Enseigne
 	if sign_text != "":
 		var sy := (wall_height + maxf(front_height, wall_height)) / 2.0 if front != Front.NONE else wall_height - 0.08
 		if front == Front.NONE or front_height - wall_height < 0.12:
@@ -149,7 +134,6 @@ func _rebuild() -> void:
 		label.position = Vector3(0, sy, fz + 0.049)
 		_root.add_child(label)
 
-	# Porte et fenêtres de la façade
 	var slots := windows + 1
 	var door_slot := clampi(roundi((door_offset + 1.0) / 2.0 * float(slots - 1)), 0, slots - 1)
 	for f in floors:
@@ -161,7 +145,6 @@ func _rebuild() -> void:
 			elif f > 0 or slots > 1:
 				_window(Vector3(x, base + floor_h * 0.55, fz), 0.0)
 
-	# Fenêtres sur les côtés
 	for f in floors:
 		var base := float(f) * floor_h
 		for i in side_windows:
@@ -169,7 +152,6 @@ func _rebuild() -> void:
 			_window(Vector3(-width / 2.0, base + floor_h * 0.55, z), -PI / 2.0)
 			_window(Vector3(width / 2.0, base + floor_h * 0.55, z), PI / 2.0)
 
-	# Porche avec auvent
 	if porch:
 		var pz := fz + porch_depth / 2.0
 		var ah := minf(floor_h * 0.95, 0.38)
@@ -200,13 +182,9 @@ func _window(pos: Vector3, yaw: float) -> void:
 	var out := b * Vector3(0, 0, 1)
 	_box(Vector3(WINDOW.x + 0.03, WINDOW.y + 0.03, 0.012), pos + out * 0.006, _mat(trim_tone), Vector3(0, yaw, 0))
 	_box(Vector3(WINDOW.x, WINDOW.y, 0.016), pos + out * 0.008, _mat(0.1), Vector3(0, yaw, 0))
-	_box(Vector3(WINDOW.x, 0.012, 0.02), pos + out * 0.01, _mat(trim_tone), Vector3(0, yaw, 0)) # croisillon
+	_box(Vector3(WINDOW.x, 0.012, 0.02), pos + out * 0.01, _mat(trim_tone), Vector3(0, yaw, 0))
 	_box(Vector3(WINDOW.x + 0.05, 0.015, 0.03), pos + out * 0.012 - Vector3(0, WINDOW.y / 2.0 + 0.012, 0), _mat(trim_tone), Vector3(0, yaw, 0))
 
-
-# ---------------------------------------------------------------------------
-# Outils
-# ---------------------------------------------------------------------------
 
 func _box(size: Vector3, pos: Vector3, mat: Material, rot := Vector3.ZERO) -> MeshInstance3D:
 	var m := BoxMesh.new()

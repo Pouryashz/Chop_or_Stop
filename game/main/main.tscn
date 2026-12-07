@@ -14,6 +14,9 @@
 [ext_resource type="Script" uid="uid://b5l6k81u4eprl" path="res://game/scripts/rail_network.gd" id="9_kk62w"]
 [ext_resource type="PackedScene" uid="uid://chudki6cgkxbw" path="res://game/assets/Cars/Passenger_Wagon.glb" id="10_6idrh"]
 [ext_resource type="PackedScene" path="res://game/town/town.tscn" id="11_town"]
+[ext_resource type="Script" path="res://game/forest/forest.gd" id="12_forest"]
+[ext_resource type="Script" path="res://game/forest/forest_zone.gd" id="13_zone"]
+[ext_resource type="ArrayMesh" uid="uid://cwq3rxpfm3vh6" path="res://game/assets/Railway/Rail_Buffer_Stop.obj" id="14_buffer"]
 [ext_resource type="PackedScene" uid="uid://01jibsjky5v" path="res://game/assets/working/Tree_1.glb" id="16_kmyu1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7d806"]
@@ -21,7 +24,7 @@ size = Vector2(1000, 1000)
 
 [sub_resource type="Curve3D" id="Curve3D_yymkh"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -15.60759, 7.855147e-05, 1.3566273, 0, 0, 0, 0, 0, 0, -0.029491454, 7.855147e-05, 1.3748538, 0, 0, 0, 0, 0, 0, 23.820305, 7.855147e-05, 1.3768879),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -15.60759, 7.855147e-05, 1.3566273, 0, 0, 0, 0, 0, 0, -0.029491454, 7.855147e-05, 1.3748538, 0, 0, 0, 0, 0, 0, 111.82, 7.855147e-05, 1.3768879),
 "tilts": PackedFloat32Array(0, 0, 0)
 }
 point_count = 3
@@ -39,6 +42,34 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 26
+
+[sub_resource type="Curve3D" id="Curve3D_zone0"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 18, 0, -8, 0, 0, 0, 0, 0, 0, 60, 0, -8, 0, 0, 0, 0, 0, 0, 60, 0, 9, 0, 0, 0, 0, 0, 0, 18, 0, 9),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_zone3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -16, 0, -11, 0, 0, 0, 0, 0, 0, -8, 0, -11, 0, 0, 0, 0, 0, 0, -8, 0, -0.2, 0, 0, 0, 0, 0, 0, -16, 0, -0.2),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_zone4"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -7.8, 0, -6.8, 0, 0, 0, 0, 0, 0, 8.6, 0, -6.8, 0, 0, 0, 0, 0, 0, 8.6, 0, 0.3, 0, 0, 0, 0, 0, 0, -7.8, 0, 0.3),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_zone5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.35, 0, 1.4, 0, 0, 0, 0, 0, 0, 6.2, 0, 1.4, 0, 0, 0, 0, 0, 0, 6.2, 0, 4.6, 0, 0, 0, 0, 0, 0, 1.35, 0, 4.6),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [node name="Main" type="Node2D" unique_id=915065749]
 
@@ -89,8 +120,12 @@ transform = Transform3D(1, -4.2351647e-22, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh_library = ExtResource("7_2st6t")
 cell_size = Vector3(0.25, 0.25, 0.25)
 data = {
-"cells": PackedInt32Array(23, 12, 1, 65472, 5, 655364, 65480, 5, 655389, 65488, 5, 655389, 65496, 5, 655389, 65504, 5, 655389, 65512, 5, 655389, 65520, 5, 655389, 65528, 5, 655389, 0, 5, 655389, 8, 5, 655389, 16, 5, 655389, 24, 5, 655389, 32, 5, 655389, 40, 5, 655389, 48, 5, 655389, 64, 5, 655390, 44, 9, 27, 28, 9, 30, 12, 9, 30, 65532, 9, 30, 65516, 9, 30, 65500, 9, 30, 65504, 9, 655387, 65484, 13, 655360, 65480, 13, 655390, 65464, 13, 655390, 65484, 9, 655360, 65448, 13, 655364, 65480, 9, 655364, 80, 5, 655390, 96, 5, 655390)
+"cells": PackedInt32Array(23, 12, 1, 65472, 5, 655364, 65480, 5, 655389, 65488, 5, 655389, 65496, 5, 655389, 65504, 5, 655389, 65512, 5, 655389, 65520, 5, 655389, 65528, 5, 655389, 0, 5, 655389, 8, 5, 655389, 16, 5, 655389, 24, 5, 655389, 32, 5, 655389, 40, 5, 655389, 48, 5, 655389, 64, 5, 655390, 44, 9, 27, 28, 9, 30, 12, 9, 30, 65532, 9, 30, 65516, 9, 30, 65500, 9, 30, 65504, 9, 655387, 65484, 13, 655360, 65480, 13, 655390, 65464, 13, 655390, 65484, 9, 655360, 65448, 13, 655364, 65480, 9, 655364, 80, 5, 655390, 96, 5, 655390, 112, 5, 655390, 128, 5, 655390, 144, 5, 655390, 160, 5, 655390, 176, 5, 655390, 192, 5, 655390, 208, 5, 655390, 224, 5, 655390, 240, 5, 655390, 256, 5, 655390, 272, 5, 655390, 288, 5, 655390, 304, 5, 655390, 320, 5, 655390, 336, 5, 655390, 352, 5, 655390, 368, 5, 655390, 384, 5, 655390, 400, 5, 655390, 416, 5, 655390, 432, 5, 655390, 448, 5, 655390)
 }
+
+[node name="East Buffer" type="MeshInstance3D" parent="Visuals/Tracks/Route 1/GridMap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.025, 0.125, 1.375)
+mesh = ExtResource("14_buffer")
 
 [node name="Train" type="PathFollow3D" parent="Visuals/Tracks/Route 1" unique_id=67286314 node_paths=PackedStringArray("network")]
 transform = Transform3D(-0.0011700824, 0, -0.9999991, 0, 1, 0, 0.9999991, 0, -0.0011700824, -10.60776, 7.855147e-05, 1.3624772)
@@ -99,6 +134,9 @@ rotation_mode = 1
 loop = false
 script = ExtResource("6_sifka")
 network = NodePath("../../../RailNetwork")
+acceleration = 0.8
+braking = 1.5
+max_speed = 2.5
 
 [node name="LocomotiveAnimated" parent="Visuals/Tracks/Route 1/Train" unique_id=665260433 instance=ExtResource("7_sifka")]
 
@@ -153,10 +191,12 @@ curve = SubResource("Curve3D_kk62w")
 [node name="TrainLogger" type="Node" parent="Visuals/Tracks" unique_id=284518784]
 script = ExtResource("8_xvake")
 
-[node name="CameraPivot" type="Node3D" parent="Visuals" unique_id=1873454695 node_paths=PackedStringArray("ground")]
+[node name="CameraPivot" type="Node3D" parent="Visuals" unique_id=1873454695 node_paths=PackedStringArray("ground", "follow_target")]
 transform = Transform3D(0.81915194, 0.32898992, -0.4698463, 0, 0.819152, 0.5735764, 0.5735764, -0.4698463, 0.67101, 0, 0, 0)
 script = ExtResource("6_yymkh")
 ground = NodePath("../Ground")
+follow_target = NodePath("../Tracks/Route 1/Train")
+following = true
 
 [node name="IsometricCamera" type="Camera3D" parent="Visuals/CameraPivot" unique_id=956426625]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 8)
@@ -167,6 +207,30 @@ size = 2.0
 script = ExtResource("9_kk62w")
 sections = [NodePath("../Tracks/Route 1"), NodePath("../Tracks/Route 2"), NodePath("../Tracks/Route 3")]
 train = NodePath("../Tracks/Route 1/Train")
+
+[node name="Forest" type="Node3D" parent="Visuals" node_paths=PackedStringArray("rail_network")]
+script = ExtResource("12_forest")
+rail_network = NodePath("../RailNetwork")
+
+[node name="Line Woods" type="Path3D" parent="Visuals/Forest"]
+curve = SubResource("Curve3D_zone0")
+script = ExtResource("13_zone")
+
+[node name="West Edge" type="Path3D" parent="Visuals/Forest"]
+curve = SubResource("Curve3D_zone3")
+script = ExtResource("13_zone")
+density = 12
+choppable = false
+
+[node name="Town Clearing" type="Path3D" parent="Visuals/Forest"]
+curve = SubResource("Curve3D_zone4")
+script = ExtResource("13_zone")
+exclude = true
+
+[node name="Farm Clearing" type="Path3D" parent="Visuals/Forest"]
+curve = SubResource("Curve3D_zone5")
+script = ExtResource("13_zone")
+exclude = true
 
 [node name="Tree" type="Node3D" parent="." unique_id=1574768113]
 
