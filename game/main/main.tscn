@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://b5l6k81u4eprl" path="res://game/scripts/rail_network.gd" id="9_kk62w"]
 [ext_resource type="PackedScene" uid="uid://chudki6cgkxbw" path="res://game/assets/Cars/Passenger_Wagon.glb" id="10_6idrh"]
 [ext_resource type="PackedScene" path="res://game/town/town.tscn" id="11_town"]
+[ext_resource type="PackedScene" uid="uid://01jibsjky5v" path="res://game/assets/working/Tree_1.glb" id="16_kmyu1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7d806"]
 size = Vector2(1000, 1000)
@@ -51,7 +52,7 @@ directional_shadow_pancake_size = 0.1
 [node name="Visuals" type="Node3D" parent="." unique_id=1610443525]
 
 [node name="Cowgirl" parent="Visuals" unique_id=1473401453 instance=ExtResource("2_yymkh")]
-transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, -0.9266084, 0, 0.22027314)
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -0.9266084, 0, 0.22027314)
 
 [node name="Sir_raccoon" parent="Visuals" unique_id=146317713 instance=ExtResource("2_tkdpa")]
 transform = Transform3D(2.9, 0, 0, 0, 2.9, 0, 0, 0, 2.9, -1.0955892, 0, 0.05031848)
@@ -64,7 +65,7 @@ mesh = SubResource("PlaneMesh_7d806")
 transform = Transform3D(1.3995203, 0, 0.03664773, 0, 1.4, 0, -0.03664773, 0, 1.3995203, 0, 0, 0.082053274)
 
 [node name="Station_Cordwood" parent="Visuals/Station" unique_id=530394013 instance=ExtResource("3_2st6t")]
-transform = Transform3D(0.39986357, 0, -0.010447036, 0, 0.4, 0, 0.010447036, 0, 0.39986357, 0.019178431, 0, -0.025875632)
+transform = Transform3D(0.49982947, 0, -0.013058796, 0, 0.5, 0, 0.013058796, 0, 0.49982947, 0.021363879, 0, -0.10933441)
 
 [node name="Platform" parent="Visuals/Station" unique_id=501356005 instance=ExtResource("4_kk62w")]
 transform = Transform3D(0.44984582, 0, -0.010287543, 0, 0.393, 0, 0.011779628, 0, 0.39286536, -0.4457906, 0, 0.57088643)
@@ -166,3 +167,8 @@ size = 2.0
 script = ExtResource("9_kk62w")
 sections = [NodePath("../Tracks/Route 1"), NodePath("../Tracks/Route 2"), NodePath("../Tracks/Route 3")]
 train = NodePath("../Tracks/Route 1/Train")
+
+[node name="Tree" type="Node3D" parent="." unique_id=1574768113]
+
+[node name="Tree_1" parent="Tree" unique_id=85947987 instance=ExtResource("16_kmyu1")]
+transform = Transform3D(6.8256907, 0, -4.172523, 0, 8, 0, 4.172523, 0, 6.8256907, -0.96388125, 0.39922392, 1.9907296)
