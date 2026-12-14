@@ -71,6 +71,26 @@ _data = {
 }
 point_count = 4
 
+[sub_resource type="TorusMesh" id="TorusMesh_v78jp"]
+inner_radius = 0.06
+outer_radius = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ec5a5"]
+render_priority = 1
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9098039, 0.9098039, 0.9098039, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_kguap"]
+inner_radius = 0.055
+outer_radius = 0.085
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3sp8"]
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.21230483, 0.21230483, 0.21230483, 1)
+
 [node name="Main" type="Node2D" unique_id=915065749]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=392498110]
@@ -83,7 +103,7 @@ directional_shadow_pancake_size = 0.1
 [node name="Visuals" type="Node3D" parent="." unique_id=1610443525]
 
 [node name="Cowgirl" parent="Visuals" unique_id=1473401453 instance=ExtResource("2_yymkh")]
-transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -0.9266084, 0, 0.22027314)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.9266084, 0, 0.22027314)
 
 [node name="Sir_raccoon" parent="Visuals" unique_id=146317713 instance=ExtResource("2_tkdpa")]
 transform = Transform3D(2.9, 0, 0, 0, 2.9, 0, 0, 0, 2.9, -1.0955892, 0, 0.05031848)
@@ -195,8 +215,7 @@ script = ExtResource("8_xvake")
 transform = Transform3D(0.81915194, 0.32898992, -0.4698463, 0, 0.819152, 0.5735764, 0.5735764, -0.4698463, 0.67101, 0, 0, 0)
 script = ExtResource("6_yymkh")
 ground = NodePath("../Ground")
-follow_target = NodePath("../Tracks/Route 1/Train")
-following = true
+follow_target = NodePath("../Cowgirl")
 
 [node name="IsometricCamera" type="Camera3D" parent="Visuals/CameraPivot" unique_id=956426625]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 8)
@@ -210,8 +229,10 @@ train = NodePath("../Tracks/Route 1/Train")
 
 [node name="Forest" type="Node3D" parent="Visuals" unique_id=443512033 node_paths=PackedStringArray("rail_network")]
 script = ExtResource("12_forest")
-tree_scale = 11.0
+tree_scale = 10.0
+size_variation = 0.2
 rail_network = NodePath("../RailNetwork")
+forest_seed = 1917
 
 [node name="Line Woods" type="Path3D" parent="Visuals/Forest" unique_id=12208238]
 curve = SubResource("Curve3D_zone0")
@@ -232,6 +253,15 @@ exclude = true
 curve = SubResource("Curve3D_zone5")
 script = ExtResource("13_zone")
 exclude = true
+
+[node name="TreeSelector" type="MeshInstance3D" parent="Visuals" unique_id=556799322]
+visible = false
+mesh = SubResource("TorusMesh_v78jp")
+surface_material_override/0 = SubResource("StandardMaterial3D_ec5a5")
+
+[node name="Outline" type="MeshInstance3D" parent="Visuals/TreeSelector" unique_id=343355112]
+mesh = SubResource("TorusMesh_kguap")
+surface_material_override/0 = SubResource("StandardMaterial3D_d3sp8")
 
 [node name="Tree" type="Node3D" parent="." unique_id=1574768113]
 
